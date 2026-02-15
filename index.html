@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yapılacaklar Listesi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">✅</span>
+                <h1>Yapılacaklar Listesi</h1>
+            </div>
+            <p class="subtitle">Günlük görevlerini organize et</p>
+        </header>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <input 
+                type="text" 
+                id="todoInput" 
+                placeholder="Yeni görev ekle..." 
+                autocomplete="off"
+            >
+            <button id="addBtn" onclick="addTodo()">
+                <span class="btn-icon">+</span>
+                Ekle
+            </button>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterTodos('all')" data-filter="all">
+                Tümü
+            </button>
+            <button class="filter-btn" onclick="filterTodos('active')" data-filter="active">
+                Aktif
+            </button>
+            <button class="filter-btn" onclick="filterTodos('completed')" data-filter="completed">
+                Tamamlanan
+            </button>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <span id="totalCount">0 görev</span>
+            <span id="completedCount">0 tamamlandı</span>
+        </div>
+
+        <!-- Todo List -->
+        <ul id="todoList" class="todo-list">
+            <!-- Görevler buraya eklenecek -->
+        </ul>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+            <span class="empty-icon">📝</span>
+            <p>Henüz görev eklenmedi</p>
+            <p class="empty-hint">Yukarıdan yeni bir görev ekleyerek başla!</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <button id="clearCompleted" onclick="clearCompleted()">
+                Tamamlananları Temizle
+            </button>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
