@@ -1,77 +1,172 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yapılacaklar Listesi</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
-    <div class="app-container">
+    <!-- Background Decorations -->
+    <div class="bg-decorations">
+        <svg class="blob blob-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.2,-19.2,95.8,-5.2C93.5,8.9,82,22.1,70.8,33.4C59.6,44.7,48.7,54.1,36.6,62.3C24.5,70.5,11.2,77.5,-1.3,79.8C-13.8,82,-26.8,79.5,-38.3,72.6C-49.8,65.7,-59.9,54.4,-67.2,42C-74.5,29.6,-79.1,16.1,-78.4,2.9C-77.7,-10.3,-71.7,-23.2,-63.3,-34.5C-54.9,-45.8,-44.1,-55.5,-32.1,-63.8C-20.1,-72.1,-6.9,-79,5.1,-87.8L17.1,-96.6"
+                fill="#CD8D7B" transform="translate(100 100) scale(1.1)" />
+        </svg>
+        <svg class="blob blob-2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M39.9,-65.7C54.1,-60.5,69.5,-55.6,79.2,-45.3C88.9,-35,92.9,-19.3,90.4,-4.8C87.9,9.7,78.9,23,69.5,35.4C60.1,47.8,50.3,59.3,38.6,66.8C26.9,74.3,13.3,77.8,-0.9,79.3C-15.1,80.9,-30.9,80.5,-44.3,74.1C-57.7,67.7,-68.7,55.3,-76.4,41.2C-84.1,27.1,-88.5,11.3,-86.3,-3.8C-84.1,-18.9,-75.3,-33.3,-64.5,-44.6C-53.7,-55.9,-40.9,-64.1,-27.9,-69.8C-14.9,-75.5,1.5,-78.7,39.9,-65.7Z"
+                fill="#9CAF88" transform="translate(100 100)" />
+        </svg>
+    </div>
+
+    <main class="app-container">
+        <!-- Leaf Decorations -->
+        <svg class="leaf leaf-top-left" viewBox="0 0 100 100">
+            <path d="M20,80 Q30,60 25,40 Q40,50 50,30 Q45,55 60,60 Q40,65 30,85 Z" fill="#758A63" />
+            <path d="M20,80 Q10,60 15,30" fill="none" stroke="#758A63" stroke-width="1" />
+        </svg>
+        <svg class="leaf leaf-top-right" viewBox="0 0 100 100" transform="scale(-1, 1)">
+            <path d="M50,90 C60,70 80,60 85,30 C75,50 60,55 50,90 Z" fill="#CD8D7B" opacity="0.7" />
+            <path d="M50,90 C40,70 20,60 15,30 C25,50 40,55 50,90 Z" fill="#A86555" opacity="0.5" />
+            <circle cx="50" cy="25" r="3" fill="#E6C785" />
+            <circle cx="65" cy="35" r="2" fill="#E6C785" />
+            <circle cx="35" cy="35" r="2" fill="#E6C785" />
+        </svg>
+        <svg class="leaf leaf-bottom-left" viewBox="0 0 100 100" transform="scale(1, -1)">
+            <path d="M10,10 Q30,30 50,20 T80,40" fill="none" stroke="#9CAF88" stroke-width="1.5" />
+            <ellipse cx="20" cy="20" rx="8" ry="4" transform="rotate(45, 20, 20)" fill="#9CAF88" opacity="0.6" />
+            <ellipse cx="40" cy="25" rx="8" ry="5" transform="rotate(-15, 40, 25)" fill="#9CAF88" opacity="0.7" />
+            <ellipse cx="60" cy="30" rx="9" ry="4" transform="rotate(25, 60, 30)" fill="#9CAF88" opacity="0.6" />
+        </svg>
+
+        <!-- Tape decoration -->
+        <div class="tape"></div>
+
         <!-- Header -->
         <header class="app-header">
-            <div class="logo">
-                <span class="logo-icon">✅</span>
-                <h1>Yapılacaklar Listesi</h1>
+            <div class="header-left">
+                <p class="header-subtitle">Günlük planlama & organize</p>
+                <h1 class="header-title">Yapılacaklar</h1>
             </div>
-            <p class="subtitle">Günlük görevlerini organize et</p>
+            <div class="header-right">
+                <div class="date-info">
+                    <p class="date-day" id="currentDay"></p>
+                    <p class="date-detail" id="currentDate"></p>
+                </div>
+                <div class="avatar">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+            </div>
         </header>
 
-        <!-- Input Area -->
+        <!-- Category Filters -->
+        <nav class="categories">
+            <button class="cat-btn active" data-category="all" onclick="filterByCategory('all')">
+                <span class="material-symbols-outlined">checklist</span> Tümü
+            </button>
+            <button class="cat-btn" data-category="kisisel" onclick="filterByCategory('kisisel')">
+                <span class="material-symbols-outlined">favorite</span> Kişisel
+            </button>
+            <button class="cat-btn" data-category="is" onclick="filterByCategory('is')">
+                <span class="material-symbols-outlined">work</span> İş
+            </button>
+            <button class="cat-btn" data-category="alisveris" onclick="filterByCategory('alisveris')">
+                <span class="material-symbols-outlined">shopping_bag</span> Alışveriş
+            </button>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="search-area">
+            <span class="material-icons search-icon">search</span>
+            <input type="text" id="searchInput" placeholder="Görev ara..." oninput="searchTodos()">
+        </div>
+
+        <!-- Add Todo Area -->
         <div class="input-area">
-            <input 
-                type="text" 
-                id="todoInput" 
-                placeholder="Yeni görev ekle..." 
-                autocomplete="off"
-            >
-            <button id="addBtn" onclick="addTodo()">
-                <span class="btn-icon">+</span>
-                Ekle
-            </button>
+            <div class="input-row">
+                <input type="text" id="todoInput" placeholder="Yeni görev ekle..." autocomplete="off">
+                <button id="addBtn" onclick="addTodo()">
+                    <span class="material-icons">add</span>
+                </button>
+            </div>
+            <div class="input-options">
+                <select id="categorySelect">
+                    <option value="kisisel">🌿 Kişisel</option>
+                    <option value="is">💼 İş</option>
+                    <option value="alisveris">🛒 Alışveriş</option>
+                </select>
+                <select id="prioritySelect">
+                    <option value="normal">Normal</option>
+                    <option value="high">🔴 Önemli</option>
+                    <option value="low">🟢 Düşük</option>
+                </select>
+            </div>
         </div>
 
-        <!-- Filter Buttons -->
-        <div class="filters">
-            <button class="filter-btn active" onclick="filterTodos('all')" data-filter="all">
-                Tümü
-            </button>
-            <button class="filter-btn" onclick="filterTodos('active')" data-filter="active">
-                Aktif
-            </button>
-            <button class="filter-btn" onclick="filterTodos('completed')" data-filter="completed">
-                Tamamlanan
-            </button>
-        </div>
-
-        <!-- Stats Bar -->
+        <!-- Stats -->
         <div class="stats-bar">
             <span id="totalCount">0 görev</span>
             <span id="completedCount">0 tamamlandı</span>
         </div>
 
         <!-- Todo List -->
-        <ul id="todoList" class="todo-list">
-            <!-- Görevler buraya eklenecek -->
-        </ul>
+        <div class="todo-sections" id="todoSections">
+            <!-- Active Tasks -->
+            <section class="todo-section" id="activeSection">
+                <h3 class="section-title">
+                    <span class="material-symbols-outlined">wb_sunny</span>
+                    Aktif Görevler
+                </h3>
+                <ul id="activeList" class="todo-list"></ul>
+            </section>
+
+            <!-- Completed Tasks -->
+            <section class="todo-section completed-section" id="completedSection">
+                <h3 class="section-title section-title-done">
+                    <span class="material-symbols-outlined">done_all</span>
+                    Tamamlananlar
+                </h3>
+                <ul id="completedList" class="todo-list"></ul>
+            </section>
+        </div>
 
         <!-- Empty State -->
         <div id="emptyState" class="empty-state">
-            <span class="empty-icon">📝</span>
-            <p>Henüz görev eklenmedi</p>
-            <p class="empty-hint">Yukarıdan yeni bir görev ekleyerek başla!</p>
+            <svg class="empty-leaf" viewBox="0 0 100 100">
+                <path d="M50,90 C60,70 80,60 85,30 C60,45 55,60 50,90 Z" fill="#9CAF88" opacity="0.5" />
+                <path d="M50,90 C40,70 20,60 15,30 C40,45 45,60 50,90 Z" fill="#9CAF88" opacity="0.3" />
+                <path d="M50,90 Q50,50 50,25" fill="none" stroke="#758A63" stroke-width="1" />
+            </svg>
+            <p class="empty-title">Henüz görev eklenmedi</p>
+            <p class="empty-hint">Yukarıdan yeni bir görev ekleyerek başla</p>
         </div>
 
         <!-- Footer -->
         <footer class="app-footer">
-            <button id="clearCompleted" onclick="clearCompleted()">
+            <button onclick="clearCompleted()">
+                <span class="material-symbols-outlined">delete_sweep</span>
                 Tamamlananları Temizle
             </button>
         </footer>
-    </div>
+
+        <!-- Floating Add Button (Mobile) -->
+        <button class="fab" onclick="document.getElementById('todoInput').focus()">
+            <span class="material-icons">add</span>
+        </button>
+    </main>
 
     <script src="app.js"></script>
 </body>
+
 </html>
